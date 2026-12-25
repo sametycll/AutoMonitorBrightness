@@ -15,7 +15,7 @@ public static class L
 {
     public static bool English;
     public static string T(string turkish, string english) { return English ? english : turkish; }
-    public static string AppName { get { return T("Otomatik Parlaklık", "Auto Brightness"); } }
+    public static string AppName { get { return T("Otomatik Parlaklık", "Auto Monitor Brightness"); } }
 }
 
 public class MonitorInfo
@@ -166,7 +166,7 @@ public class Settings
 
     public static string FilePath
     {
-        get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "OtomatikParlaklik.ini"); }
+        get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AutoMonitorBrightness.ini"); }
     }
 
     public int Level(string id, bool dim)
@@ -387,7 +387,8 @@ public class SettingsForm : Form
 public static class Startup
 {
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    const string ValueName = "OtomatikParlaklik";
+    const string ValueName = "AutoMonitorBrightness";
+    const string OldValueName = "OtomatikParlaklik";
     static string Command { get { return "\"" + Application.ExecutablePath + "\" --sessiz"; } }
 
     public static bool Enabled
@@ -405,8 +406,17 @@ public static class Startup
         }
     }
 
-    // Exe taşındıysa kayıtlı yolu günceller.
-    public static void Refresh() { if (Enabled) Enabled = true; }
+    // Exe taşındıysa kayıtlı yolu günceller, uygulamanın eski adıyla kalan kaydı yenisine çevirir.
+    public static void Refresh()
+    {
+        bool old;
+        using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
+        {
+            old = k.GetValue(OldValueName) != null;
+            if (old) k.DeleteValue(OldValueName, false);
+        }
+        if (old || Enabled) Enabled = true;
+    }
 }
 
 public class TrayApp : ApplicationContext
@@ -572,7 +582,7 @@ public static class Program
     public static void Main(string[] args)
     {
         bool first;
-        using (EventWaitHandle signal = new EventWaitHandle(false, EventResetMode.AutoReset, "OtomatikParlaklik.Goster", out first))
+        using (EventWaitHandle signal = new EventWaitHandle(false, EventResetMode.AutoReset, "AutoMonitorBrightness.Show", out first))
         {
             if (!first) { signal.Set(); return; } // Zaten çalışıyor: ayarlarını açtır.
             SetProcessDPIAware();

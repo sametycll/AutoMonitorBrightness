@@ -30,7 +30,7 @@ DDC/CI bazı monitörlerde kapalı gelir, monitörün kendi menüsünden açıla
 
 ### Kullanım
 
-1. `OtomatikParlaklik.exe` dosyasını Releases bölümünden indirin (yayınlanmışsa) veya [kaynaktan derleyin](#kaynaktan-derleme). Belgeler gibi yazma izniniz olan bir klasöre koyun ve çalıştırın.
+1. `AutoMonitorBrightness.exe` dosyasını Releases bölümünden indirin (yayınlanmışsa) veya [kaynaktan derleyin](#kaynaktan-derleme). Belgeler gibi yazma izniniz olan bir klasöre koyun ve çalıştırın.
 2. Açılan pencerede her monitör için iki seviyeyi belirleyin:
    - **Karanlık:** Geçiş saatine kadar (ve açıksa akşam) kullanılan parlaklık
    - **Aydınlık:** Geçiş saatinden sonra kullanılan parlaklık
@@ -57,7 +57,7 @@ Saatin yanındaki güneş simgesine sağ tıklayın:
 
 ### Ayarlar nerede tutulur?
 
-Ayarlar, exe ile aynı klasördeki `OtomatikParlaklik.ini` dosyasına kaydedilir. Varsayılan ayarlara dönmek için uygulamayı kapatıp bu dosyayı silin.
+Ayarlar, exe ile aynı klasördeki `AutoMonitorBrightness.ini` dosyasına kaydedilir. Varsayılan ayarlara dönmek için uygulamayı kapatıp bu dosyayı silin.
 
 ### Kaldırma
 
@@ -70,7 +70,7 @@ Ayarlar, exe ile aynı klasördeki `OtomatikParlaklik.ini` dosyasına kaydedilir
 Ek bir araç kurmanız gerekmez, Windows ile gelen .NET Framework derleyicisi yeterlidir. Proje klasöründe PowerShell açıp çalıştırın:
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /codepage:65001 /target:winexe /optimize /r:System.Management.dll /out:OtomatikParlaklik.exe OtomatikParlaklik.cs
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /codepage:65001 /target:winexe /optimize /r:System.Management.dll /out:AutoMonitorBrightness.exe AutoMonitorBrightness.cs
 ```
 
 ### Nasıl çalışır?
@@ -83,7 +83,7 @@ A small Windows app that automatically adjusts the brightness of external monito
 
 It dims your screens in the morning while the room is dark and brightens them once daylight arrives. No more reaching for the buttons behind the monitor.
 
-![Auto Brightness settings window](screenshot-en.png)
+![Auto Monitor Brightness settings window](screenshot-en.png)
 
 ### Features
 
@@ -105,7 +105,7 @@ DDC/CI is turned off by default on some monitors and can be enabled from the mon
 
 ### Usage
 
-1. Download `OtomatikParlaklik.exe` from Releases (if published) or [build it from source](#building-from-source). Put it in a folder you can write to, such as Documents, and run it.
+1. Download `AutoMonitorBrightness.exe` from Releases (if published) or [build it from source](#building-from-source). Put it in a folder you can write to, such as Documents, and run it.
 2. Set two levels for each monitor in the window that opens:
    - **Dim:** used until the switch time (and in the evening, if enabled)
    - **Bright:** used after the switch time
@@ -132,7 +132,7 @@ Right-click the sun icon next to the clock:
 
 ### Where are the settings stored?
 
-In `OtomatikParlaklik.ini`, in the same folder as the exe. To restore the defaults, exit the app and delete this file.
+In `AutoMonitorBrightness.ini`, in the same folder as the exe. To restore the defaults, exit the app and delete this file.
 
 ### Uninstalling
 
@@ -145,7 +145,7 @@ In `OtomatikParlaklik.ini`, in the same folder as the exe. To restore the defaul
 No extra tools are needed; the .NET Framework compiler included with Windows is enough. Open PowerShell in the project folder and run:
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /codepage:65001 /target:winexe /optimize /r:System.Management.dll /out:OtomatikParlaklik.exe OtomatikParlaklik.cs
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /codepage:65001 /target:winexe /optimize /r:System.Management.dll /out:AutoMonitorBrightness.exe AutoMonitorBrightness.cs
 ```
 
 ### How does it work?
