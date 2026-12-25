@@ -1,4 +1,4 @@
-# Otomatik Parlaklık / Auto Brightness
+# Auto Monitor Brightness / Otomatik Parlaklık
 
 [Türkçe](#türkçe) | [English](#english)
 
