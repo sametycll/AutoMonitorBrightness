@@ -30,7 +30,7 @@ DDC/CI bazı monitörlerde kapalı gelir, monitörün kendi menüsünden açıla
 
 ### Kullanım
 
-1. `AutoMonitorBrightness.exe` dosyasını Releases bölümünden indirin (yayınlanmışsa) veya [kaynaktan derleyin](#kaynaktan-derleme). Belgeler gibi yazma izniniz olan bir klasöre koyun ve çalıştırın.
+1. `AutoMonitorBrightness.exe` dosyasını [Releases](https://github.com/sametycll/AutoMonitorBrightness/releases/latest) bölümünden indirin veya [kaynaktan derleyin](#kaynaktan-derleme). Belgeler gibi yazma izniniz olan bir klasöre koyun ve çalıştırın.
 2. Açılan pencerede her monitör için iki seviyeyi belirleyin:
    - **Karanlık:** Geçiş saatine kadar (ve açıksa akşam) kullanılan parlaklık
    - **Aydınlık:** Geçiş saatinden sonra kullanılan parlaklık
@@ -105,7 +105,7 @@ DDC/CI is turned off by default on some monitors and can be enabled from the mon
 
 ### Usage
 
-1. Download `AutoMonitorBrightness.exe` from Releases (if published) or [build it from source](#building-from-source). Put it in a folder you can write to, such as Documents, and run it.
+1. Download `AutoMonitorBrightness.exe` from [Releases](https://github.com/sametycll/AutoMonitorBrightness/releases/latest) or [build it from source](#building-from-source). Put it in a folder you can write to, such as Documents, and run it.
 2. Set two levels for each monitor in the window that opens:
    - **Dim:** used until the switch time (and in the evening, if enabled)
    - **Bright:** used after the switch time
